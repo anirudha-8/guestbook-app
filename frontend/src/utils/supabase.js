@@ -3,10 +3,10 @@ import { createClient } from "@supabase/supabase-js";
 
 // Vite uses import.meta.env and env variables must be prefixed with VITE_
 // Make sure to add your real keys to .env.local (not committed)
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_DEFAULT_KEY;
 
-if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+if (!supabaseUrl || !supabaseKey) {
 	/**
 	 * Friendly runtime warning for development
 	 * Do not crash — but you will see console messages telling you to set env vars.
@@ -19,7 +19,4 @@ if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
 	);
 }
 
-export const supabase = createClient(
-	SUPABASE_URL ?? "",
-	SUPABASE_ANON_KEY ?? ""
-);
+export const supabase = createClient(supabaseUrl ?? "", supabaseKey ?? "");
